@@ -137,10 +137,8 @@ button { cursor: pointer; }
 .seal .seal-made { max-width: 84%; font-size: 11px; line-height: 1.15; overflow-wrap: anywhere; }
 .seal strong { font-family: var(--display); font-size: 30px; line-height: .95; font-weight: 800; color: #FFE7B0; }
 
-.quest-local { margin-top: 18px; font-size: clamp(18px, 2.6vw, 22px); font-weight: 650; color: var(--gold-soft); }
-.tagline { margin-top: 8px; max-width: 34em; color: var(--muted); }
 
-.tiers { border: 0; padding: 0; margin: 30px 0 0; min-width: 0; }
+.tiers { border: 0; padding: 0; margin: 36px 0 0; min-width: 0; }
 .tiers legend { padding: 0; margin-bottom: 14px; font-weight: 650; }
 .tier-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .tier {
@@ -169,7 +167,6 @@ button { cursor: pointer; }
 .tier-k-medium .tier-name, .tier-k-tierCards .tier-name { color: #8FD8F7; }
 .tier-k-tierToken .tier-name { color: #F3D79A; }
 .no-goal { font-size: 13px; color: var(--muted); }
-.tier-note { margin-top: 14px; font-size: 14px; color: var(--gold-soft); }
 
 /* ---------- Potion book (path) ---------- */
 .book {
@@ -186,15 +183,12 @@ button { cursor: pointer; }
   content: ''; position: absolute; inset: 8px; border-radius: calc(var(--r-lg) - 6px);
   border: 1px dashed rgba(230,184,92,.18); pointer-events: none;
 }
-.book-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; position: relative; }
-.book-head h2 { font-size: 17px; font-weight: 650; color: var(--gold-soft); }
-.path { position: relative; aspect-ratio: 500 / 310; margin: 16px 4px 0; }
+.path { position: relative; aspect-ratio: 500 / 310; margin: 14px 4px 10px; }
 .path-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .path-line path {
   fill: none; stroke: rgba(243,215,154,.4); stroke-width: 5; stroke-linecap: round;
   stroke-dasharray: 1 13;
 }
-.path-hint { position: relative; margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
 
 .node {
   position: absolute; transform: translate(-50%, -62%);
@@ -294,8 +288,6 @@ button { cursor: pointer; }
     transform: translateY(-50%) rotate(45deg);
   }
 }
-.rule-notes { margin: 16px 0 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-soft); }
-.note-cap { color: #7A2131; font-weight: 650; }
 .choices { display: grid; gap: 14px; margin-top: 12px; }
 @media (min-width: 600px) { .choices { grid-template-columns: 1fr 1fr; } }
 .choice { padding: 14px; border-radius: var(--r-md); border: 1px dashed rgba(42,31,22,.3); }

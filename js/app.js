@@ -87,8 +87,7 @@
       return '<p class="rule-line">' + esc(r.bet && r.bet > 1 ? t('autoBetN', { b: t('bet' + r.bet) }) : t('autoLowest')) + '</p>';
     }
     if (r.kind === 'range') {
-      return '<p class="rule-line">' + esc(t('rangeBets', { a: t('bet' + r.from), b: t('bet' + r.to) })) + '</p>' +
-        '<ul class="rule-notes"><li>' + esc(t('restartNote')) + '</li></ul>';
+      return '<p class="rule-line">' + esc(t('rangeBets', { a: t('bet' + r.from), b: t('bet' + r.to) })) + '</p>';
     }
     if (r.kind === 'free') return '<p class="rule-line">' + esc(t('freeSwitch')) + '</p>';
     if (r.kind === 'ladder') {
@@ -102,13 +101,11 @@
           (!last ? '<span class="raise">' + esc(t('raiseAfter', { n: s[1] })) + '</span>' : '') +
           '</li>';
       });
-      h += '</ol><ul class="rule-notes">';
-      if (r.cap) h += '<li class="note-cap">' + esc(t('capNote')) + '</li>';
-      h += '<li>' + esc(t('restartNote')) + '</li></ul>';
+      h += '</ol>';
       return h;
     }
     if (r.kind === 'choice') {
-      var c = '<p class="rule-line">' + esc(t('pickByCoins')) + '</p><div class="choices">';
+      var c = '<div class="choices">';
       r.options.forEach(function (o) {
         c += '<div class="choice"><h4>' + esc(t(o.when)) + '</h4>' + ruleHTML(o.rule) + '</div>';
       });
@@ -152,10 +149,6 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', light[q.theme] || '#17112B');
     $('quest-title').textContent = q.title;
-    document.querySelector('.path-hint').textContent = t({ gift: 'pathHintGift', crate: 'pathHintCrate' }[q.node] || 'pathHint');
-    var local = q.name[state.lang];
-    $('quest-local').textContent = local && local !== q.title ? local : '';
-    $('quest-local').hidden = !$('quest-local').textContent;
 
     var cur = tier();
     $('tier-list').innerHTML = q.tiers.map(function (x) {
@@ -168,8 +161,6 @@
         (x.cards ? '<span class="tier-cards">' + esc(t('goldenCards', { n: x.cards })) + '</span>' : '') +
         '</label>';
     }).join('');
-    $('tier-note').textContent = cur.note ? t(cur.note) : '';
-    $('tier-note').hidden = !cur.note;
   }
 
   function renderPath() {
@@ -215,8 +206,8 @@
     }
     h += '</div>';
     h += '</header><div class="page-body">' +
-      '<section class="col-strategy"><h3>' + esc(t('strategy')) + '</h3>' + ruleHTML(rule) + '</section>' +
-      '<section class="col-rewards"><h3>' + esc(n === 10 ? t('grandPrize') : t('rewards')) + '</h3>';
+      '<section class="col-strategy"><h3 class="sr-only">' + esc(t('strategy')) + '</h3>' + ruleHTML(rule) + '</section>' +
+      '<section class="col-rewards"><h3 class="sr-only">' + esc(n === 10 ? t('grandPrize') : t('rewards')) + '</h3>';
     if (bar) {
       h += '<ul class="loot">' + bar.rewards.map(function (it) {
         return '<li>' + icon(ICONS[it.t] || 'star') + '<span>' + esc(itemText(it)) + '</span></li>';

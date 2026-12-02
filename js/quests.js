@@ -15,11 +15,11 @@
  *   { kind: 'ladder', steps: [[檔位, 次數], ...], cap: true, loop: true, more: true }
  *        檔位 1~6（1=最低注）；每一檔轉「次數」後沒出獎勵轉盤就加一檔
  *        最後一檔不論次數，一律顯示「轉到出獎勵轉盤為止」
- *        cap = 顯示「不再往上加注」（loop / more 為舊欄位，已不顯示）
+ *        cap / loop / more 為舊欄位，已不顯示
  *   { kind: 'choice', options: [{ when: 'lowCoins' | 'highCoins', rule: {...} }] }
  *
  * tiers[] 主獎：id、prize（顯示用）、label（tierCards / medium …）、cards（金卡數）、
- *          popular（最熱門標籤）、default（預設選這個）、note（說明文字 key）
+ *          popular（最熱門標籤）、default（預設選這個）
  * tiers[].bars[i] 每一關：
  *   goal:  目標金幣（字串，保留 K/B/T；圖源沒有就省略）
  *   wheel: true = 目標要在獎勵轉盤贏得
@@ -71,7 +71,7 @@ window.VIKING_QUESTS = [
     tiers: [
       { id: '21k', prize: '21K', label: 'medium', cards: 1, bars: null },
       {
-        id: '55k', prize: '55K', label: 'huge', cards: 2, note: 'note55',
+        id: '55k', prize: '55K', label: 'huge', cards: 2,
         bars: [
           { goal: '930B', rewards: [{ t: 'spins', v: '1.8K' }, { t: 'coins', v: '65B' }, { t: 'petxp', v: '250K' }, { t: 'setBlast', m: 30 }] },
           { goal: '405B', rewards: [{ t: 'coins', v: '18B' }, { t: 'petxp', v: '200K' }, { t: 'magicalChest' }] },
@@ -86,7 +86,7 @@ window.VIKING_QUESTS = [
         ]
       },
       {
-        id: '65k', prize: '65K', label: 'epic', cards: 2, popular: true, note: 'note65',
+        id: '65k', prize: '65K', label: 'epic', cards: 2, popular: true,
         bars: [
           { goal: '1.12T', rewards: [{ t: 'spins', v: '2.2K' }, { t: 'coins', v: '75B' }, { t: 'petxp', v: '330K' }, { t: 'setBlast', m: 30, p: '30%' }] },
           { goal: '525B', rewards: [{ t: 'coins', v: '21B' }, { t: 'petxp', v: '275K' }, { t: 'magicalChest' }] },
@@ -142,7 +142,7 @@ window.VIKING_QUESTS = [
     },
     tiers: [
       {
-        id: '40k', prize: '40K', label: 'tierCards', cards: 2, note: 'noteVk40',
+        id: '40k', prize: '40K', label: 'tierCards', cards: 2,
         // 圖源只有獎勵（金幣以 M 計，依村莊等級不同），沒有目標金幣
         bars: [
           { rewards: [{ t: 'spins', v: '2K' }, { t: 'coins', v: '55M' }, { t: 'petxp', v: '280K' }, { t: 'setBlast', p: '30%' }] },
@@ -158,7 +158,7 @@ window.VIKING_QUESTS = [
         ]
       },
       {
-        id: '60k', prize: '60K', label: 'tierSpins', cards: 1, note: 'noteVk60', default: true,
+        id: '60k', prize: '60K', label: 'tierSpins', cards: 1, default: true,
         bars: [
           { goal: '2.12T', rewards: [{ t: 'spins', v: '2K' }, { t: 'coins', v: '55B' }, { t: 'petxp', v: '280K' }, { t: 'setBlast', m: 30, p: '30%' }] },
           { goal: '740B', rewards: [{ t: 'coins', v: '15B' }, { t: 'petxp', v: '225K' }, { t: 'magicalChest' }] },
@@ -173,7 +173,7 @@ window.VIKING_QUESTS = [
         ]
       },
       {
-        id: '20k', prize: '20K', label: 'tierToken', cards: 1, note: 'noteVk20',
+        id: '20k', prize: '20K', label: 'tierToken', cards: 1,
         bars: [
           { goal: '2.12T', rewards: [{ t: 'spins', v: '2K' }, { t: 'coins', v: '55B' }, { t: 'petxp', v: '280K' }, { t: 'setBlast', m: 30, p: '30%' }] },
           { goal: '740B', rewards: [{ t: 'coins', v: '15B' }, { t: 'petxp', v: '225K' }, { t: 'magicalChest' }] },
@@ -254,7 +254,7 @@ window.VIKING_QUESTS = [
     },
     tiers: [
       {
-        id: '45k', prize: '45K', label: 'grandPrize', note: 'noteTribal',
+        id: '45k', prize: '45K', label: 'grandPrize',
         bars: [
           { goal: '930B', rewards: [{ t: 'coins', v: '65B' }, { t: 'spins', v: '1.5K' }, { t: 'petxp', v: '250K' }] },
           { goal: '450B', rewards: [{ t: 'coins', v: '18B' }, { t: 'petxp', v: '175K' }, { t: 'magicalChest' }] },
@@ -337,7 +337,7 @@ window.VIKING_QUESTS = [
       { id: '13k', prize: '13K', bars: null },
       { id: '23k', prize: '23K', cards: 1, bars: null },
       {
-        id: '60k', prize: '60K', cards: 2, note: 'noteSunday', default: true,
+        id: '60k', prize: '60K', cards: 2, default: true,
         bars: [
           { goal: '1.9T', rewards: [{ t: 'coins', v: '55B' }, { t: 'spins', v: '2K' }, { t: 'petxp', v: '280K' }, { t: 'setBlast', m: 30 }] },
           { goal: '675B', rewards: [{ t: 'coins', v: '15B' }, { t: 'petxp', v: '225K' }, { t: 'magicalChest' }] },
