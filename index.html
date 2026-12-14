@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div class="splash" id="splash" aria-hidden="true"><img src="mark.webp" alt="" width="480" height="480"></div>
   <!-- 圖示 sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-spins" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 6.5 9.5 12.5h3l-1 5 3.5-6h-3z" fill="currentColor"/></symbol>
@@ -80,7 +81,7 @@
         <nav class="quest-tabs" id="quest-tabs"></nav>
         <div class="title-block">
           <h1 id="quest-title" class="quest-title">Enchanted Viking Quest</h1>
-          <p class="seal" id="seal" aria-label="大佬群CSL 製作"><span aria-hidden="true">大佬群</span><strong aria-hidden="true">CSL</strong><span class="seal-made" aria-hidden="true" data-i18n="madeBy">製作</span></p>
+          <button type="button" class="seal" id="seal" aria-haspopup="dialog"><strong>大佬群</strong><span class="seal-made" data-i18n="madeBy">製作</span></button>
         </div>
 
         <fieldset class="tiers">
@@ -120,10 +121,35 @@
 
   <footer class="footer">
     <div class="wrap">
-      <p class="footer-credit">© <span id="year"></span> 大佬群CSL製作</p>
+      <p class="footer-credit">Copyright © <span id="year"></span> <button type="button" class="team-link" id="team-open" aria-haspopup="dialog">大佬群</button> 製作</p>
       <p class="footer-small" data-i18n="disclaimer"></p>
     </div>
   </footer>
+
+  <!-- 大佬群 logo 視窗：熱區位置依 mark.webp 上四個徽章實測（百分比） -->
+  <dialog class="mk" id="mk" aria-labelledby="mk-title">
+    <div class="mk-head">
+      <h2 id="mk-title">大佬群</h2>
+      <button type="button" class="mk-x" id="mk-close" aria-label="關閉">✕</button>
+    </div>
+    <div class="mk-body">
+      <div class="mk-fig" id="mk-fig">
+        <img id="mkImg" src="mark.webp" alt="大佬群" width="480" height="480">
+        <button type="button" class="mk-hot" data-team="0" style="left:5.5%;top:12.9%;width:40%;height:20%" aria-label="CM大佬群"></button>
+        <button type="button" class="mk-hot" data-team="1" style="left:54.3%;top:11.7%;width:41.8%;height:21.1%" aria-label="SOF大佬群"></button>
+        <button type="button" class="mk-hot" data-team="2" style="left:1.2%;top:68%;width:48.4%;height:20.7%" aria-label="Gangster大佬群"></button>
+        <button type="button" class="mk-hot" data-team="3" style="left:53.5%;top:68%;width:43.7%;height:19.9%" aria-label="CM.B大佬群"></button>
+      </div>
+      <p class="mk-hint" data-i18n="tapTeam">點選隊伍查看</p>
+      <div class="mk-tabs" role="tablist" aria-label="大佬群">
+        <button type="button" role="tab" data-team="-1" aria-controls="mkImg" aria-selected="true">大佬群</button>
+        <button type="button" role="tab" data-team="0" aria-controls="mkImg" aria-selected="false">CM</button>
+        <button type="button" role="tab" data-team="1" aria-controls="mkImg" aria-selected="false">SOF</button>
+        <button type="button" role="tab" data-team="2" aria-controls="mkImg" aria-selected="false">Gangster</button>
+        <button type="button" role="tab" data-team="3" aria-controls="mkImg" aria-selected="false">CM.B</button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="js/i18n.js"></script>
   <script src="js/quests.js"></script>

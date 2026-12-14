@@ -49,7 +49,9 @@ window.I18N = {
     i_newCard: '新卡片',
     bet6: '第六檔注',
     rangeBets: '{a}到{b}之間輪流轉，直到出獎勵轉盤。',
-    madeBy: '製作'
+    madeBy: '製作',
+    tapTeam: '點選隊伍查看',
+    close: '關閉'
   },
   en: {
     siteTitle: 'Viking Quest Guide', language: 'Language', quests: 'Viking quests', tier: 'Pick your main prize', medium: 'Medium', huge: 'Huge', epic: 'Epic',
@@ -91,7 +93,9 @@ window.I18N = {
     i_newCard: 'New card',
     bet6: '6th bet',
     rangeBets: 'Rotate between {a} and {b} until the bonus wheel lands.',
-    madeBy: 'Production'
+    madeBy: 'Production',
+    tapTeam: 'Tap a team to view it',
+    close: 'Close'
   },
   ja: {
     siteTitle: 'バイキングクエスト攻略', language: '言語', quests: 'バイキングクエスト', tier: 'メイン報酬を選ぶ', medium: 'ミディアム', huge: 'ヒュージ', epic: 'エピック',
@@ -133,7 +137,9 @@ window.I18N = {
     i_newCard: '新カード',
     bet6: '6段目のベット',
     rangeBets: '{a}から{b}の間で回し、ボーナスホイールが出るまで続ける。',
-    madeBy: '制作'
+    madeBy: '制作',
+    tapTeam: 'チームをタップして表示',
+    close: '閉じる'
   },
   ko: {
     siteTitle: '바이킹 퀘스트 공략', language: '언어', quests: '바이킹 퀘스트', tier: '메인 보상 선택', medium: '미디엄', huge: '휴즈', epic: '에픽',
@@ -175,7 +181,9 @@ window.I18N = {
     i_newCard: '새 카드',
     bet6: '여섯 번째 베팅',
     rangeBets: '{a}부터 {b}까지 번갈아 돌리며 보너스 휠이 나올 때까지 진행.',
-    madeBy: '제작'
+    madeBy: '제작',
+    tapTeam: '팀을 눌러 확인하세요',
+    close: '닫기'
   },
   th: {
     siteTitle: 'คู่มือภารกิจไวกิ้ง', language: 'ภาษา', quests: 'ภารกิจไวกิ้ง', tier: 'เลือกรางวัลหลัก', medium: 'กลาง', huge: 'ใหญ่', epic: 'มหากาพย์',
@@ -217,7 +225,9 @@ window.I18N = {
     i_newCard: 'การ์ดใหม่',
     bet6: 'เดิมพันขั้นที่ 6',
     rangeBets: 'สลับระหว่าง{a}ถึง{b}จนกว่าวงล้อโบนัสจะออก',
-    madeBy: 'จัดทำ'
+    madeBy: 'จัดทำ',
+    tapTeam: 'แตะที่ทีมเพื่อดู',
+    close: 'ปิด'
   },
   vi: {
     siteTitle: 'Hướng dẫn nhiệm vụ Viking', language: 'Ngôn ngữ', quests: 'Nhiệm vụ Viking', tier: 'Chọn giải chính', medium: 'Vừa', huge: 'Lớn', epic: 'Sử thi',
@@ -259,7 +269,9 @@ window.I18N = {
     i_newCard: 'Thẻ mới',
     bet6: 'Mức cược thứ 6',
     rangeBets: 'Xoay vòng từ {a} đến {b} đến khi ra vòng quay thưởng.',
-    madeBy: 'Thực hiện'
+    madeBy: 'Thực hiện',
+    tapTeam: 'Chạm vào một đội để xem',
+    close: 'Đóng'
   },
   id: {
     siteTitle: 'Panduan Quest Viking', language: 'Bahasa', quests: 'Quest Viking', tier: 'Pilih hadiah utama', medium: 'Sedang', huge: 'Besar', epic: 'Epik',
@@ -301,7 +313,9 @@ window.I18N = {
     i_newCard: 'Kartu baru',
     bet6: 'Taruhan ke-6',
     rangeBets: 'Gilir antara {a} sampai {b} hingga roda bonus keluar.',
-    madeBy: 'Produksi'
+    madeBy: 'Produksi',
+    tapTeam: 'Ketuk tim untuk melihat',
+    close: 'Tutup'
   },
   es: {
     siteTitle: 'Guía de misiones vikingas', language: 'Idioma', quests: 'Misiones vikingas', tier: 'Elige tu premio principal', medium: 'Mediano', huge: 'Enorme', epic: 'Épico',
@@ -343,7 +357,9 @@ window.I18N = {
     i_newCard: 'Carta nueva',
     bet6: '6.ª apuesta',
     rangeBets: 'Alterna entre {a} y {b} hasta que salga la rueda de bonus.',
-    madeBy: 'Producción'
+    madeBy: 'Producción',
+    tapTeam: 'Toca un equipo para verlo',
+    close: 'Cerrar'
   },
   pt: {
     siteTitle: 'Guia das missões vikings', language: 'Idioma', quests: 'Missões vikings', tier: 'Escolha o prêmio principal', medium: 'Médio', huge: 'Enorme', epic: 'Épico',
@@ -385,6 +401,8 @@ window.I18N = {
     i_newCard: 'Carta nova',
     bet6: '6ª aposta',
     rangeBets: 'Alterne entre {a} e {b} até sair a roda de bônus.',
-    madeBy: 'Produção'
+    madeBy: 'Produção',
+    tapTeam: 'Toque num time para ver',
+    close: 'Fechar'
   }
 };

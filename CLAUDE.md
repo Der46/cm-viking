@@ -25,7 +25,7 @@ Coin Master 維京活動攻略，純靜態單頁網站（無框架、無建置�
 - 動畫一律包在 `@media (prefers-reduced-motion: no-preference)` 內
 - `localStorage` 只存語言偏好（`cslviking:lang`），存取要包 try/catch
 - 程式碼註解用繁體中文
-- 頁尾版權為「大佬群CSL製作」；不要加資料來源或第三方社群名稱
+- 頁尾版權為「Copyright © {年份} 大佬群 製作」，「大佬群」與標題旁蠟封章都會開大佬群 logo 視窗；不要加資料來源或第三方社群名稱
 
 ## Git
 

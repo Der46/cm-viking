@@ -1,6 +1,16 @@
 (function () {
   'use strict';
 
+  /* ---------- 開場動畫：CSS 負責淡入淡出，這裡負責從 DOM 移除 ---------- */
+  (function () {
+    var splash = document.getElementById('splash');
+    if (!splash) return;
+    function remove() { if (splash.parentNode) splash.parentNode.removeChild(splash); }
+    splash.addEventListener('animationend', function (e) { if (e.target === splash) remove(); });
+    splash.addEventListener('click', remove);
+    setTimeout(remove, 1800);
+  })();
+
   var QUESTS = window.VIKING_QUESTS;
   var I18N = window.I18N;
   var LANGS = window.I18N_LANGS;
@@ -120,7 +130,7 @@
     document.title = t('siteTitle');
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $('quest-tabs').setAttribute('aria-label', t('quests'));
-    $('seal').setAttribute('aria-label', '大佬群CSL ' + t('madeBy'));
+    $('mk-close').setAttribute('aria-label', t('close'));
     $('year').textContent = new Date().getFullYear();
   }
 
@@ -321,6 +331,41 @@
   });
 
   window.addEventListener('hashchange', function () { readHash(); render(); });
+
+  /* ---------- 大佬群 logo 視窗 ---------- */
+  var TEAMS = [
+    { src: 'team-cm.webp', alt: 'CM大佬群' },
+    { src: 'team-sof.webp', alt: 'SOF大佬群' },
+    { src: 'team-gangster.webp', alt: 'Gangster大佬群' },
+    { src: 'team-cmb.webp', alt: 'CM.B大佬群' }
+  ];
+  var mk = $('mk');
+
+  // i = -1 顯示 logo，0～3 顯示對應隊伍截圖
+  function showTeam(i) {
+    var img = $('mkImg');
+    var team = TEAMS[i];
+    img.src = team ? team.src : 'mark.webp';
+    img.alt = team ? team.alt : '大佬群';
+    mk.classList.toggle('is-team', !!team);
+    mk.querySelectorAll('[role="tab"]').forEach(function (b) {
+      b.setAttribute('aria-selected', +b.dataset.team === i ? 'true' : 'false');
+    });
+  }
+  function openTeams() { if (!mk.open) mk.showModal(); }
+
+  $('team-open').addEventListener('click', openTeams);
+  $('seal').addEventListener('click', openTeams);
+  $('mk-close').addEventListener('click', function () { mk.close(); });
+  mk.addEventListener('click', function (e) {
+    if (e.target === mk) { mk.close(); return; }  // 點背景關閉
+    var b = e.target.closest('[data-team]');
+    if (b) showTeam(+b.dataset.team);
+  });
+  mk.addEventListener('close', function () { showTeam(-1); });
+  window.addEventListener('load', function () {
+    TEAMS.forEach(function (tm) { new Image().src = tm.src; });
+  });
 
   readHash();
   renderLangSelect();

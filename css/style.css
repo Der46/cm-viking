@@ -1,5 +1,5 @@
 /* =========================================================
-   維京任務攻略 | 大佬群CSL
+   維京任務攻略 | 大佬群
    Grimoire palette: ink night, plum pages, gold leaf, parchment
    ========================================================= */
 :root {
@@ -120,11 +120,11 @@ button { cursor: pointer; }
   text-wrap: balance;
   text-shadow: 0 2px 0 #6E4E1F, 0 0 40px rgba(230,184,92,.25);
 }
-/* 大佬群CSL製作：蠟封章 */
+/* 大佬群製作：蠟封章，點擊開啟大佬群 logo 視窗 */
 .seal {
   position: absolute; right: 4%; bottom: -8px;
-  width: 92px; height: 92px; border-radius: 50%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 92px; height: 92px; border-radius: 50%; border: 0; padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   background:
     radial-gradient(circle at 32% 28%, rgba(255,255,255,.22), transparent 38%),
     radial-gradient(circle, #A62738 0 58%, var(--wax) 59% 100%);
@@ -132,10 +132,12 @@ button { cursor: pointer; }
   color: #F3D79A;
   transform: rotate(-10deg);
   line-height: 1.1; text-align: center;
+  transition: transform .2s var(--ease);
 }
-.seal span { font-size: 12px; font-weight: 700; }
-.seal .seal-made { max-width: 84%; font-size: 11px; line-height: 1.15; overflow-wrap: anywhere; }
-.seal strong { font-family: var(--display); font-size: 30px; line-height: .95; font-weight: 800; color: #FFE7B0; }
+.seal:hover { transform: rotate(-10deg) scale(1.06); }
+.seal:focus-visible { border-radius: 50%; }
+.seal .seal-made { max-width: 84%; font-size: 11px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.seal strong { font-size: 19px; line-height: 1; font-weight: 800; color: #FFE7B0; letter-spacing: .02em; }
 
 
 .tiers { border: 0; padding: 0; margin: 36px 0 0; min-width: 0; }
@@ -358,14 +360,19 @@ tbody th, tbody td { padding: 10px 16px; vertical-align: top; text-align: left; 
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid rgba(230,184,92,.18); padding: 32px 0 40px; background: rgba(0,0,0,.18); }
 .footer-credit { font-weight: 700; color: var(--gold-soft); font-size: 16px; }
+.team-link {
+  font: inherit; font-weight: 700; color: var(--gold); background: transparent; border: 0; padding: 0;
+  text-decoration: underline dotted; text-underline-offset: 4px;
+}
+.team-link:hover { color: var(--gold-soft); }
 .footer-small { margin-top: 6px; font-size: 13px; color: var(--muted); max-width: 60em; }
 
 @media (max-width: 440px) {
   .quest-title { width: min-content; }
   .brand-text { display: none; }
   .seal { right: 0; width: 76px; height: 76px; }
-  .seal span { font-size: 11px; }
-  .seal strong { font-size: 25px; }
+  .seal .seal-made { font-size: 10px; }
+  .seal strong { font-size: 16px; }
   .tier { padding: 14px 8px 10px; }
   .tier-prize { font-size: 26px; }
   .tier-prize .ic { width: 16px; height: 16px; }
@@ -442,3 +449,68 @@ body[data-theme] { transition: background-color .3s, color .3s; }
 .tone-light .footer { background: var(--tint); border-top-color: var(--edge); }
 .tone-light .quest-tab[aria-pressed="true"] { color: #fff; }
 .tone-light .node.is-on .node-num { color: #fff; }
+
+/* =========================================================
+   大佬群：開場動畫與 logo 視窗（固定深色，不跟主題換色）
+   ========================================================= */
+.splash {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 45%, #3A2D72, #0D0920 70%);
+  cursor: pointer;
+  animation: splashOut .4s ease-in 1s forwards;
+}
+.splash img { width: min(78vw, 62vh, 460px); height: auto; animation: splashIn .45s var(--ease) both; }
+@keyframes splashIn { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+/* 減少動態效果：直接出現、1 秒後直接消失（這段是功能性的，不放進 no-preference） */
+@media (prefers-reduced-motion: reduce) {
+  .splash { animation-duration: .01s; }
+  .splash img { animation-duration: .01s; }
+}
+
+.mk {
+  width: min(520px, calc(100vw - 12px)); max-width: none;
+  max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px);
+  padding: 0; border: 1px solid rgba(230,184,92,.35); border-radius: var(--r-md);
+  background: #1D1636; color: #F2ECFB; box-shadow: 0 30px 80px rgba(0,0,0,.6);
+}
+.mk[open] { display: flex; flex-direction: column; }
+.mk::backdrop { background: rgba(8,5,22,.75); }
+.mk-head {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 6px 6px 16px; border-bottom: 1px solid rgba(230,184,92,.2);
+}
+.mk-head h2 { font-size: 17px; color: #F3D79A; }
+.mk-x {
+  width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent;
+  color: #F2ECFB; font-size: 18px; line-height: 1;
+}
+.mk-x:hover { background: rgba(255,255,255,.1); }
+/* 一定要 1 1 auto：flex:1 起始高度為 0，iPhone Safari 會把內容區壓成一條線 */
+.mk-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 10px 12px 12px; }
+/* 圖片區寬度跟著可用高度縮，熱區百分比才會對齊 logo */
+.mk-fig { position: relative; width: min(100%, calc(100vh - 90px)); width: min(100%, calc(100dvh - 90px)); margin-inline: auto; }
+#mkImg {
+  display: block; width: 100%; height: auto; object-fit: contain;
+  max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px);
+}
+.mk.is-team .mk-fig { width: 100%; }
+.mk.is-team #mkImg { border-radius: 12px; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); }
+.mk.is-team .mk-hot { display: none; }
+.mk-hot {
+  position: absolute; padding: 0; border: 2px solid transparent; border-radius: 12px; background: transparent;
+}
+.mk-hot:hover, .mk-hot:focus-visible { background: rgba(0,220,255,.18); border-color: rgba(0,230,255,.85); outline: none; }
+.mk-hint { margin: 6px 0 8px; text-align: center; font-size: 13px; color: #B9B0D2; }
+.mk.is-team .mk-hint { visibility: hidden; }
+.mk-tabs { display: grid; grid-template-columns: 1.15fr .8fr .85fr 1.45fr 1fr; gap: 4px; }
+.mk-tabs button {
+  min-width: 0; padding: 8px 4px; border: 1px solid rgba(230,184,92,.3); border-radius: var(--r-sm);
+  background: rgba(255,255,255,.06); color: #F2ECFB; font-size: 14px; font-weight: 650; white-space: nowrap;
+}
+.mk-tabs button:hover { border-color: #E6B85C; }
+.mk-tabs button[aria-selected="true"] {
+  background: linear-gradient(180deg, #F7E1A8, #E6B85C 55%, #C8923A); border-color: #F3D79A; color: #2A1F16;
+}
+@media (max-width: 360px) { .mk-tabs button { font-size: 12px; padding-inline: 2px; } }
