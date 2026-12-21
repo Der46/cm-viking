@@ -70,6 +70,7 @@
       <label class="lang">
         <svg aria-hidden="true"><use href="#i-globe"/></svg>
         <span class="sr-only" data-i18n="language">語言</span>
+        <span class="lang-now" id="lang-now" aria-hidden="true"></span>
         <select id="lang-select"></select>
       </label>
     </div>
@@ -111,11 +112,14 @@
     </section>
 
     <section class="overview wrap" aria-labelledby="table-title">
-      <div class="overview-head">
-        <h2 id="table-title" data-i18n="tableTitle"></h2>
-        <p class="total" id="total"></p>
-      </div>
-      <div class="table-scroll" id="table-wrap"></div>
+      <details id="overview">
+        <summary class="overview-head">
+          <h2 id="table-title" data-i18n="tableTitle"></h2>
+          <span class="total" id="total"></span>
+          <svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg>
+        </summary>
+        <div class="table-box" id="table-wrap"></div>
+      </details>
     </section>
   </main>
 

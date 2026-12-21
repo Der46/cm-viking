@@ -3,6 +3,7 @@
  * ------------------------------------------------------------------
  * 新增其他維京任務：在 VIKING_QUESTS 陣列裡再加一個物件即可，頁面會自動出現切換按鈕。
  * 選填：theme: 'enchanted'（淺紫）/ 'event'（淡黃）/ 'tribal'（淡綠），不填為深紫；node: 'gift' 禮物盒 / 'crate' 叢林箱（預設 'bottle' 藥水瓶）
+ * name：完整名稱（輔助說明用）；short：切換按鈕上的短名，手機上四顆要排成一列，請盡量短
  * 兩種下注順序：每關用 { kind: 'choice', options: [{ when: 'seqMore', rule }, { when: 'seqLess', rule }] }
  *
  * sequence.bars[n] 下注規則（文字會依語言自動產生，不用自己翻譯）：
@@ -44,6 +45,10 @@ window.VIKING_QUESTS = [
       id: 'Quest Viking Ajaib',
       es: 'Misión vikinga encantada',
       pt: 'Missão viking encantada'
+    },
+    short: {
+      'zh-TW': '魔法維京', en: 'Enchanted', ja: 'エンチャント', ko: '인챈티드', th: 'ต้องมนตร์',
+      vi: 'Phù Phép', id: 'Ajaib', es: 'Encantada', pt: 'Encantada'
     },
     // 10 個藥水瓶顏色，依關卡順序
     colors: ['#F4C95D', '#A6DB6E', '#4FCB98', '#5FCDC0', '#5AAEF2',
@@ -117,6 +122,10 @@ window.VIKING_QUESTS = [
       id: 'Quest Viking Event',
       es: 'Misión vikinga de evento',
       pt: 'Missão viking de evento'
+    },
+    short: {
+      'zh-TW': '活動維京', en: 'Event', ja: 'イベント', ko: '이벤트', th: 'อีเวนต์',
+      vi: 'Sự kiện', id: 'Event', es: 'Evento', pt: 'Evento'
     },
     colors: ['#F4C95D', '#E8A04F', '#6FD3A0', '#4FC1D9', '#5AAEF2',
              '#7F9BF5', '#B58CF2', '#EE84B8', '#F2725F', '#E9C46A'],
@@ -205,6 +214,10 @@ window.VIKING_QUESTS = [
       es: 'Misión vikinga del miércoles',
       pt: 'Missão viking de quarta-feira'
     },
+    short: {
+      'zh-TW': '週三維京', en: 'Wednesday', ja: '水曜', ko: '수요일', th: 'วันพุธ',
+      vi: 'Thứ Tư', id: 'Rabu', es: 'Miércoles', pt: 'Quarta'
+    },
     colors: ['#7FB24A', '#9CCB5B', '#5FAE6E', '#C99B4A', '#4E79C9',
              '#45B8B8', '#A9A196', '#D3B84E', '#E07A3F', '#3FA37A'],
     sequence: {
@@ -285,6 +298,10 @@ window.VIKING_QUESTS = [
       id: 'Quest Viking Minggu',
       es: 'Misión vikinga del domingo',
       pt: 'Missão viking de domingo'
+    },
+    short: {
+      'zh-TW': '週日維京', en: 'Sunday', ja: '日曜', ko: '일요일', th: 'วันอาทิตย์',
+      vi: 'Chủ nhật', id: 'Minggu', es: 'Domingo', pt: 'Domingo'
     },
     colors: ['#E8823A', '#3FB5A8', '#C04FB8', '#7A5BD6', '#4AA35A',
              '#9B4FD0', '#E05A4A', '#E2A93A', '#D9534F', '#4E8FD9'],

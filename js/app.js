@@ -89,9 +89,15 @@
     }
     return s;
   }
-  function goalText(b) { return t(b.wheel ? 'goalWheel' : 'goalCoins', { v: b.goal }); }
+  // 目標句子，金額用 <strong> 突顯
+  function goalHTML(b) {
+    return esc(t(b.wheel ? 'goalWheel' : 'goalCoins', { v: '{v}' })).replace('{v}', '<strong>' + esc(b.goal) + '</strong>');
+  }
 
-  function ruleHTML(r) {
+  // 加注條件每一檔都相同，整組只寫一次
+  function raiseHTML() { return '<p class="raise">' + esc(t('raiseNote')) + '</p>'; }
+
+  function ruleHTML(r, noRaise) {
     if (r.kind === 'max') return '<p class="rule-line">' + esc(t(r.auto ? 'maxAuto' : 'maxBet')) + '</p>';
     if (r.kind === 'auto') {
       return '<p class="rule-line">' + esc(r.bet && r.bet > 1 ? t('autoBetN', { b: t('bet' + r.bet) }) : t('autoLowest')) + '</p>';
@@ -107,19 +113,18 @@
         h += '<li class="rung' + (last ? ' rung-open' : '') + '">';
         h += '<span class="rung-bet"><span class="pips" aria-hidden="true">' +
           new Array(s[0] + 1).join('<i></i>') + '</span>' + esc(t('bet' + s[0])) + '</span>' +
-          '<span class="rung-spins">' + esc(last ? t('untilBonus') : t('spinsN', { n: s[1] })) + '</span>' +
-          (!last ? '<span class="raise">' + esc(t('raiseAfter', { n: s[1] })) + '</span>' : '') +
-          '</li>';
+          '<span class="rung-spins">' + esc(last ? t('untilBonus') : t('spinsN', { n: s[1] })) + '</span></li>';
       });
-      h += '</ol>';
-      return h;
+      return h + '</ol>' + (noRaise ? '' : raiseHTML());
     }
     if (r.kind === 'choice') {
+      // 加注說明移到兩欄下方，整張卡只寫一次
+      var shared = r.options.some(function (o) { return o.rule.kind === 'ladder'; });
       var c = '<div class="choices">';
       r.options.forEach(function (o) {
-        c += '<div class="choice"><h4>' + esc(t(o.when)) + '</h4>' + ruleHTML(o.rule) + '</div>';
+        c += '<div class="choice"><h4>' + esc(t(o.when)) + '</h4>' + ruleHTML(o.rule, shared) + '</div>';
       });
-      return c + '</div>';
+      return c + '</div>' + (shared ? raiseHTML() : '');
     }
     return '';
   }
@@ -140,13 +145,17 @@
       return '<option value="' + l[0] + '" lang="' + l[0] + '">' + l[1] + '</option>';
     }).join('');
     sel.value = state.lang;
+    renderLangNow();
+  }
+  function renderLangNow() {
+    $('lang-now').textContent = LANGS.filter(function (l) { return l[0] === state.lang; })[0][2];
   }
 
   function renderQuestTabs() {
     var h = QUESTS.map(function (q) {
       var on = q.id === state.quest;
-      return '<button type="button" class="quest-tab" data-quest="' + q.id + '" aria-pressed="' + on + '">' +
-        esc(q.name[state.lang] || q.title) + '</button>';
+      return '<button type="button" class="quest-tab" data-quest="' + q.id + '" aria-pressed="' + on + '" title="' +
+        esc(q.name[state.lang] || q.title) + '">' + esc((q.short || q.name)[state.lang] || q.title) + '</button>';
     }).join('');
     $('quest-tabs').innerHTML = h;
   }
@@ -168,7 +177,9 @@
         (x.popular ? '<span class="tier-pop">' + esc(t('mostPopular')) + '</span>' : '') +
         '<span class="tier-prize">' + icon('spins') + x.prize + '</span>' +
         (x.label ? '<span class="tier-name">' + esc(t(x.label)) + '</span>' : '') +
-        (x.cards ? '<span class="tier-cards">' + esc(t('goldenCards', { n: x.cards })) + '</span>' : '') +
+        (x.cards ? '<span class="tier-cards" title="' + esc(t('goldenCards', { n: x.cards })) + '">' + icon('card') +
+          '<span class="tier-cards-full">' + esc(t('goldenCards', { n: x.cards })) + '</span>' +
+          '<span class="tier-cards-n" aria-hidden="true">×' + x.cards + '</span></span>' : '') +
         '</label>';
     }).join('');
   }
@@ -208,13 +219,14 @@
 
     var h = '<article class="page" style="--potion:' + color + '">' +
       '<header class="page-head">' +
-      '<div class="numeral" aria-hidden="true"><span>' + n + '</span></div>' +
-      '<div class="page-title"><h2>' + esc(t('bar', { n: n })) + '</h2>';
+      pgButton(-1, n === 1) +
+      '<div class="page-title"><div class="numeral" aria-hidden="true"><span>' + n + '</span></div>' +
+      '<h2>' + esc(t('bar', { n: n })) + '</h2></div>' +
+      pgButton(1, n === 10);
     if (bar && bar.goal) {
       h += '<p class="goal">' + icon(bar.wheel ? 'wheel' : 'coins') +
-        '<span><span class="sr-only">' + esc(t('goal')) + ': </span>' + esc(goalText(bar)) + '</span></p>';
+        '<span><span class="sr-only">' + esc(t('goal')) + ': </span>' + goalHTML(bar) + '</span></p>';
     }
-    h += '</div>';
     h += '</header><div class="page-body">' +
       '<section class="col-strategy"><h3 class="sr-only">' + esc(t('strategy')) + '</h3>' + ruleHTML(rule) + '</section>' +
       '<section class="col-rewards"><h3 class="sr-only">' + esc(n === 10 ? t('grandPrize') : t('rewards')) + '</h3>';
@@ -225,12 +237,13 @@
     } else {
       h += '<p class="empty">' + esc(t('noData')) + '</p>';
     }
-    h += '</section></div>' +
-      '<nav class="page-nav">' +
-      '<button type="button" class="pg" data-step="-1"' + (n === 1 ? ' disabled' : '') + '>' + icon('left') + '<span>' + esc(t('prev')) + '</span></button>' +
-      '<button type="button" class="pg" data-step="1"' + (n === 10 ? ' disabled' : '') + '><span>' + esc(t('next')) + '</span>' + icon('right') + '</button>' +
-      '</nav></article>';
-    zone.innerHTML = h;
+    zone.innerHTML = h + '</section></div></article>';
+  }
+  // 上一關／下一關：放在關卡標題兩側，切換時按鈕位置不變（手機只顯示箭頭）
+  function pgButton(step, off) {
+    var label = '<span>' + esc(t(step < 0 ? 'prev' : 'next')) + '</span>';
+    return '<button type="button" class="pg pg-' + (step < 0 ? 'prev' : 'next') + '" data-step="' + step + '"' + (off ? ' disabled' : '') + '>' +
+      (step < 0 ? icon('left') + label : label + icon('right')) + '</button>';
   }
 
   function renderTable() {
@@ -248,11 +261,13 @@
       return '<tr class="' + (n === state.bar ? 'is-on' : '') + '" style="--potion:' + q.colors[i] + '">' +
         '<th scope="row"><button type="button" class="row-btn" data-bar="' + n + '"><i class="dot"></i>' + esc(t('bar', { n: n })) + '</button></th>' +
         '<td class="td-goal">' + (b.goal ? '<strong>' + esc(b.goal) + '</strong>' : '<span class="no-goal">' + esc(t('noGoal')) + '</span>') +
-        (b.wheel ? '<span class="wheel-tag">' + icon('wheel') + esc(t('wheelTag')) + '</span>' : '') + '</td>' +
-        '<td class="td-loot">' + b.rewards.map(function (it) { return '<span>' + esc(itemText(it)) + '</span>'; }).join('') + '</td></tr>';
+        (b.wheel ? '<span class="wheel-tag">' + icon('wheel') + '<span>' + esc(t('wheelTag')) + '</span></span>' : '') + '</td>' +
+        '<td class="td-loot">' + b.rewards.map(function (it) { return '<span>' + esc(itemText(it)) + '</span>'; }).join(' ') + '</td></tr>';
     }).join('');
     wrap.innerHTML = '<table><thead><tr><th scope="col">' + esc(t('colBar')) + '</th><th scope="col">' + esc(t('colGoal')) +
-      '</th><th scope="col">' + esc(t('colRewards')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      '</th><th scope="col">' + esc(t('colRewards')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      // 手機的目標欄只放轉盤圖示，圖例寫在表格底部
+      (cur.bars.some(function (b) { return b.wheel; }) ? '<p class="wheel-key" aria-hidden="true">' + icon('wheel') + esc(t('wheelTag')) + '</p>' : '');
     $('total').innerHTML = allGoals ? esc(t('total')) + ' <strong>' + fmtAmount(sum) + '</strong>' : '';
   }
 
@@ -267,6 +282,7 @@
 
   function render() {
     renderStatic();
+    renderLangNow();
     renderQuestTabs();
     renderHero();
     renderPath();
@@ -289,7 +305,8 @@
     history.replaceState(null, '', '#' + state.quest + '/' + state.tier + '/' + state.bar);
   }
 
-  function goBar(n, focusDetail) {
+  // scroll：不填 = 不捲動；'nearest' = 只捲到看得見整張卡；'start' = 捲到卡片頂端
+  function goBar(n, scroll) {
     state.bar = Math.max(1, Math.min(10, n));
     writeHash();
     renderPath();
@@ -297,21 +314,33 @@
     renderTable();
     var page = $('detail').querySelector('.page');
     if (page && !reduceMotion()) { page.classList.add('flip'); }
-    if (focusDetail) {
-      $('detail').focus({ preventScroll: true });
-      $('detail').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+    if (scroll) {
+      if (scroll === 'start') $('detail').focus({ preventScroll: true });
+      $('detail').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: scroll });
     }
   }
+  function isWide() { return window.matchMedia('(min-width: 960px)').matches; }  // 與 style.css 的桌機斷點一致
   function reduceMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
   /* ---------- 事件 ---------- */
   document.addEventListener('click', function (e) {
     var node = e.target.closest('.node');
-    if (node) { goBar(+node.dataset.bar, window.innerWidth < 900); return; }
-    var row = e.target.closest('.row-btn');
-    if (row) { goBar(+row.dataset.bar, true); return; }
+    if (node) {
+      goBar(+node.dataset.bar, isWide() ? '' : 'nearest');  // 桌機不捲動，地圖留在原位
+      document.querySelector('.node.is-on').focus({ preventScroll: true });
+      return;
+    }
+    var row = e.target.closest('#table-wrap tbody tr');  // 整列都能點
+    if (row) { goBar(+row.querySelector('.row-btn').dataset.bar, 'start'); return; }
     var pg = e.target.closest('.pg');
-    if (pg) { goBar(state.bar + (+pg.dataset.step), false); return; }
+    if (pg) {
+      var step = pg.dataset.step;
+      goBar(state.bar + (+step));
+      // 卡片重畫後把焦點還給同一顆按鈕（到底了就給另一顆）
+      var again = document.querySelector('.pg[data-step="' + step + '"]:not(:disabled)') || document.querySelector('.pg:not(:disabled)');
+      if (again) again.focus({ preventScroll: true });
+      return;
+    }
     var qt = e.target.closest('.quest-tab');
     if (qt) { state.quest = qt.dataset.quest; state.tier = null; state.tier = tier().id; state.bar = 1; writeHash(); render(); }
   });
@@ -366,6 +395,8 @@
   window.addEventListener('load', function () {
     TEAMS.forEach(function (tm) { new Image().src = tm.src; });
   });
+
+  $('overview').open = isWide();  // 手機預設收合總表
 
   readHash();
   renderLangSelect();

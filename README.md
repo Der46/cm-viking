@@ -34,7 +34,7 @@ favicon.svg     網站圖示
 
 在 `js/quests.js` 的 `VIKING_QUESTS` 陣列加一個物件，頁面會自動出現切換按鈕。欄位說明寫在檔案開頭的註解，重點：
 
-- `name`：9 種語言的名稱
+- `name`：9 種語言的完整名稱；`short`：切換按鈕用的短名（手機上四顆排一列）
 - `theme`：`enchanted`（淺紫）、`event`（淡黃）、`tribal`（淡綠），不填為深紫
 - `node`：關卡地圖圖示，`bottle`（藥水瓶，預設）、`gift`（禮物盒）、`crate`（叢林箱）
 - `colors`：10 個關卡節點的顏色

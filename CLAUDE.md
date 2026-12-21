@@ -13,12 +13,14 @@ Coin Master 維京活動攻略，純靜態單頁網站（無框架、無建置�
 - `js/quests.js`：`window.VIKING_QUESTS` 資料。欄位格式以檔案開頭註解為準，改資料格式時同步更新那段註解
 - `js/i18n.js`：`window.I18N_LANGS` 與 `window.I18N`，9 種語言（zh-TW、en、ja、ko、th、vi、id、es、pt）
 - `js/app.js`：IIFE，`render()` 依序呼叫 `renderStatic / renderQuestTabs / renderHero / renderPath / renderDetail / renderTable`
-- `css/style.css`：主題用 `body[data-theme=…]`，淺色主題另加 `tone-light`
+- `css/style.css`：手機優先，基本樣式就是手機版，`min-width: 640px`（平板 / 橫向）與 `960px`（桌機）再放大；主題用 `body[data-theme=…]`，淺色主題另加 `tone-light`
 - `index.html`：SVG sprite（`i-*` 圖示、`bottle` / `gift` / `crate` 節點）與頁面骨架
 
 ## 慣例
 
 - 下注規則與獎勵用資料描述，文字由 `i18n.js` 的模板產生，不要在 `quests.js` 寫死句子
+- 手機版面順序：維京 → 主獎 → 關卡地圖 → 目標與下注 → 獎勵 → 通用規則 → 總表（手機預設收合），目標是 390×844 一個螢幕看完一關；改版面或文字後用 320 / 375 / 390 寬度與較長的語言（es、pt、vi、id）檢查，不可出現水平捲動
+- 維京切換按鈕顯示 `quests.js` 的 `short`（短名），四顆要排成一列
 - 新的 i18n key 必須 9 種語言都加；zh-TW 是主要語言，用語以它為準（例如「獎勵轉盤」；維京名稱不加「任務」）
 - 網址 hash 格式 `#quest/tier/bar`；舊連結別名放在 `readHash()` 的 `alias`
 - 關卡地圖進場動畫（路徑描線 + 節點依序彈出）在載入與每次切換維京時播放；點關卡、換主獎、換語言不重播（`renderPath()` 以 `shownQuest` 判斷，其餘加 `no-anim`）
