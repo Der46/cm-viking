@@ -2,7 +2,7 @@
  * 介面文字（9 種語言）
  * {n} {v} {m} {d} 為代入的數值。新增任務時通常不需要改這裡。
  */
-// [語言代碼, 選單顯示的名稱, 收合時顯示的簡稱]
+// [語言代碼, 選單顯示的名稱, 手機收合時顯示的簡稱]
 window.I18N_LANGS = [
   ['zh-TW', '中文', '中文'], ['en', 'English', 'EN'], ['vi', 'Tiếng Việt', 'VI'],
   ['ja', '日本語', '日本語'], ['ko', '한국어', '한국어'], ['th', 'ไทย', 'ไทย'],
@@ -52,7 +52,8 @@ window.I18N = {
     rangeBets: '{a}到{b}之間輪流轉，直到出獎勵轉盤。',
     madeBy: '製作',
     tapTeam: '點選隊伍查看',
-    close: '關閉'
+    close: '關閉',
+    home: '首頁'
   },
   en: {
     siteTitle: 'Viking Quest Guide', language: 'Language', quests: 'Viking quests', tier: 'Pick your main prize', medium: 'Medium', huge: 'Huge', epic: 'Epic',
@@ -96,10 +97,11 @@ window.I18N = {
     rangeBets: '{a} to {b}, rotating until the bonus wheel lands.',
     madeBy: 'Production',
     tapTeam: 'Tap a team to view it',
-    close: 'Close'
+    close: 'Close',
+    home: 'Home'
   },
   ja: {
-    siteTitle: 'バイキングクエスト攻略', language: '言語', quests: 'バイキングクエスト', tier: 'メイン報酬を選ぶ', medium: 'ミディアム', huge: 'ヒュージ', epic: 'エピック',
+    siteTitle: 'バイキング\u200bクエスト攻略', language: '言語', quests: 'バイキングクエスト', tier: 'メイン報酬を選ぶ', medium: 'ミディアム', huge: 'ヒュージ', epic: 'エピック',
     mostPopular: '一番人気', goldenCards: 'ゴールドカード ×{n}', pathTitle: 'バーマップ', bar: 'バー {n}', goal: '目標', goalCoins: '{v} コイン獲得', goalWheel: 'ボーナスホイールで {v} コイン獲得',
     strategy: 'ベットの仕方', rewards: '報酬', grandPrize: 'グランプライズ', prev: '前のバー', next: '次のバー',
     maxBet: '使える最大ベットで回す。', bet1: '最低ベット', bet2: '2段目ベット', bet3: '3段目ベット',
@@ -140,7 +142,8 @@ window.I18N = {
     rangeBets: '{a}〜{b}を順に、ボーナスホイールが出るまで回す。',
     madeBy: '制作',
     tapTeam: 'チームをタップして表示',
-    close: '閉じる'
+    close: '閉じる',
+    home: 'ホーム'
   },
   ko: {
     siteTitle: '바이킹 퀘스트 공략', language: '언어', quests: '바이킹 퀘스트', tier: '메인 보상 선택', medium: '미디엄', huge: '휴즈', epic: '에픽',
@@ -184,7 +187,8 @@ window.I18N = {
     rangeBets: '{a}부터 {b}까지 번갈아, 보너스 휠이 나올 때까지 스핀.',
     madeBy: '제작',
     tapTeam: '팀을 눌러 확인하세요',
-    close: '닫기'
+    close: '닫기',
+    home: '홈'
   },
   th: {
     siteTitle: 'คู่มือภารกิจไวกิ้ง', language: 'ภาษา', quests: 'ภารกิจไวกิ้ง', tier: 'เลือกรางวัลหลัก', medium: 'กลาง', huge: 'ใหญ่', epic: 'มหากาพย์',
@@ -228,7 +232,8 @@ window.I18N = {
     rangeBets: '{a}ถึง{b} สลับกันจนกว่าวงล้อโบนัสจะออก',
     madeBy: 'จัดทำ',
     tapTeam: 'แตะที่ทีมเพื่อดู',
-    close: 'ปิด'
+    close: 'ปิด',
+    home: 'หน้าแรก'
   },
   vi: {
     siteTitle: 'Cẩm nang Viking', language: 'Ngôn ngữ', quests: 'Nhiệm vụ Viking', tier: 'Chọn giải chính', medium: 'Vừa', huge: 'Lớn', epic: 'Sử thi',
@@ -272,7 +277,8 @@ window.I18N = {
     rangeBets: '{a} đến {b}, lần lượt đến khi ra vòng quay thưởng.',
     madeBy: 'Thực hiện',
     tapTeam: 'Chạm vào một đội để xem',
-    close: 'Đóng'
+    close: 'Đóng',
+    home: 'Trang chủ'
   },
   id: {
     siteTitle: 'Panduan Quest Viking', language: 'Bahasa', quests: 'Quest Viking', tier: 'Pilih hadiah utama', medium: 'Sedang', huge: 'Besar', epic: 'Epik',
@@ -316,7 +322,8 @@ window.I18N = {
     rangeBets: '{a} sampai {b}, bergiliran hingga roda bonus keluar.',
     madeBy: 'Produksi',
     tapTeam: 'Ketuk tim untuk melihat',
-    close: 'Tutup'
+    close: 'Tutup',
+    home: 'Beranda'
   },
   es: {
     siteTitle: 'Guía misión vikinga', language: 'Idioma', quests: 'Misiones vikingas', tier: 'Elige tu premio principal', medium: 'Mediano', huge: 'Enorme', epic: 'Épico',
@@ -360,7 +367,8 @@ window.I18N = {
     rangeBets: '{a} a {b}, alternando hasta la rueda de bonus.',
     madeBy: 'Producción',
     tapTeam: 'Toca un equipo para verlo',
-    close: 'Cerrar'
+    close: 'Cerrar',
+    home: 'Inicio'
   },
   pt: {
     siteTitle: 'Guia missão viking', language: 'Idioma', quests: 'Missões vikings', tier: 'Escolha o prêmio principal', medium: 'Médio', huge: 'Enorme', epic: 'Épico',
@@ -404,6 +412,7 @@ window.I18N = {
     rangeBets: '{a} a {b}, alternando até a roda de bônus.',
     madeBy: 'Produção',
     tapTeam: 'Toque num time para ver',
-    close: 'Fechar'
+    close: 'Fechar',
+    home: 'Início'
   }
 };
