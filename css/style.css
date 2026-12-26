@@ -78,25 +78,39 @@ button { cursor: pointer; }
   border-bottom: 1px solid rgba(230,184,92,.14);
 }
 .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; }
-.brand { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; min-width: 0; }
+/* 回首頁（coin-schedule），手機只留圖示 */
+.home-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px; flex: none;
+  min-width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(255,255,255,.04); color: var(--text); text-decoration: none;
+  font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+.home-link svg { width: 19px; height: 19px; flex: none; color: var(--gold); }
+.home-link:hover { border-color: var(--gold); }
+.home-link:focus-visible { border-radius: 999px; outline-offset: 2px; }
+@media (max-width: 600px) { .home-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (min-width: 601px) { .home-link { padding: 0 16px 0 13px; } }
+.brand { display: flex; align-items: center; gap: 8px; flex: 1; min-height: 44px; color: var(--text); text-decoration: none; min-width: 0; }
 .brand-mark { width: 28px; height: 28px; flex: none; }
 .brand-text { font-size: clamp(13px, 4vw, 15px); font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 手機放不下時折成兩行（日文在 \200b 處斷開） */
+@media (max-width: 600px) { .brand-text { white-space: normal; line-height: 1.25; } :lang(ja) .brand-text { word-break: keep-all; } }
 .lang {
   position: relative; display: flex; align-items: center; gap: 6px; flex: none;
-  border: 1px solid var(--line); border-radius: 999px; padding: 0 24px 0 10px; height: 36px;
+  border: 1px solid var(--line); border-radius: 999px; padding: 0 24px 0 10px; height: 44px;
   background: rgba(255,255,255,.04);
 }
-/* 外觀 36px，觸控範圍補到 44px */
-.lang::before { content: ''; position: absolute; inset: -5px; }
 .lang::after {
   content: ''; position: absolute; right: 11px; top: 50%; width: 6px; height: 6px;
   border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: translateY(-70%) rotate(45deg);
 }
 .lang svg { width: 17px; height: 17px; color: var(--gold); }
 .lang-now { font-size: 14px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 600px) { .lang-full { display: none; } }
+@media (min-width: 601px) { .lang-short { display: none; } }
 /* 選單透明疊在上面，寬度才不會被最長的語言名稱撐開；字級 16px 避免 iOS 自動放大 */
 .lang select {
-  position: absolute; inset: -5px; z-index: 1; width: calc(100% + 10px); height: calc(100% + 10px);
+  position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
   opacity: 0; appearance: none; -webkit-appearance: none; border: 0; cursor: pointer; font-size: 16px;
 }
 .lang:focus-within { outline: 3px solid var(--gold-soft); outline-offset: 2px; }
@@ -394,8 +408,8 @@ tbody tr:hover .row-btn { color: var(--gold-soft); }
   .seal .seal-made { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
-/* 最窄的手機：總表獎勵改成連續文字，少佔幾行 */
-@media (max-width: 359.98px) { .td-loot span { display: inline; } }
+/* 最窄的手機：頁首只留站名，總表獎勵改成連續文字，少佔幾行 */
+@media (max-width: 359.98px) { .brand-mark { display: none; } .td-loot span { display: inline; } }
 
 /* ---------- 平板 / 手機橫向 ---------- */
 @media (min-width: 640px) {
@@ -561,7 +575,7 @@ body.tone-light {
 }
 body[data-theme] { transition: background-color .3s, color .3s; }
 .tone-light .topbar { background: var(--bar-bg); border-bottom-color: var(--edge); }
-.tone-light .lang { background: var(--plum); }
+.tone-light .lang, .tone-light .home-link { background: var(--plum); }
 .tone-light .lang option { background: var(--plum); color: var(--text); }
 .tone-light .quest-title { color: var(--title); text-shadow: 0 2px 0 var(--title-shadow), 0 0 30px var(--glow); }
 .tone-light .tier { background: var(--plum); border-color: var(--edge); }

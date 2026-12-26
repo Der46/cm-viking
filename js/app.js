@@ -32,9 +32,22 @@
   var shownQuest = null;  // 上次畫過關卡地圖的維京；換維京時重播進場動畫
   var state = { lang: pickLang(), quest: QUESTS[0].id, tier: null, bar: 1 };
 
+  // 各站共用 coin999_lang（中文存 zh-Hant、葡文存 pt），這裡轉成本站的語言代碼；不支援就回傳 null
+  function matchLang(code) {
+    var c = String(code || '');
+    if (/^zh/i.test(c)) return 'zh-TW';
+    if (/^pt/i.test(c)) return 'pt';
+    return LANGS.some(function (l) { return l[0] === c; }) ? c : null;
+  }
+  function urlLang() {
+    var m = /[?&]lang=([^&]*)/.exec(location.search);
+    return m ? matchLang(m[1]) : null;
+  }
+
   function pickLang() {
-    var saved = store.get('cslviking:lang');
-    if (saved && I18N[saved]) return saved;
+    // 舊 key 只讀不寫，讓舊訪客保留原本的選擇
+    var saved = urlLang() || matchLang(store.get('coin999_lang')) || matchLang(store.get('cslviking:lang'));
+    if (saved) return saved;
     var nav = (navigator.languages || [navigator.language || 'en']);
     for (var i = 0; i < nav.length; i++) {
       var l = nav[i].toLowerCase();
@@ -148,7 +161,9 @@
     renderLangNow();
   }
   function renderLangNow() {
-    $('lang-now').textContent = LANGS.filter(function (l) { return l[0] === state.lang; })[0][2];
+    var now = LANGS.filter(function (l) { return l[0] === state.lang; })[0];
+    $('lang-full').textContent = now[1];
+    $('lang-short').textContent = now[2];
   }
 
   function renderQuestTabs() {
@@ -305,6 +320,12 @@
     history.replaceState(null, '', '#' + state.quest + '/' + state.tier + '/' + state.bar);
   }
 
+  // 手動選過語言後拿掉 ?lang=，重新整理才不會被蓋回去
+  function dropUrlLang() {
+    var q = location.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^lang=/.test(p); }).join('&');
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+  }
+
   // scroll：不填 = 不捲動；'nearest' = 只捲到看得見整張卡；'start' = 捲到卡片頂端
   function goBar(n, scroll) {
     state.bar = Math.max(1, Math.min(10, n));
@@ -348,7 +369,8 @@
   document.addEventListener('change', function (e) {
     if (e.target.id === 'lang-select') {
       state.lang = e.target.value;
-      store.set('cslviking:lang', state.lang);
+      store.set('coin999_lang', state.lang === 'zh-TW' ? 'zh-Hant' : state.lang);
+      dropUrlLang();
       render();
     } else if (e.target.name === 'tier') {
       state.tier = e.target.value;
@@ -360,6 +382,15 @@
   });
 
   window.addEventListener('hashchange', function () { readHash(); render(); });
+
+  // 按上一頁回來時（bfcache），套用在其他站選的語言
+  window.addEventListener('pageshow', function (e) {
+    var lang = e.persisted && matchLang(store.get('coin999_lang'));
+    if (!lang || lang === state.lang) return;
+    state.lang = lang;
+    $('lang-select').value = lang;
+    render();
+  });
 
   /* ---------- 大佬群 logo 視窗 ---------- */
   var TEAMS = [

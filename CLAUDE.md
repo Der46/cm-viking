@@ -25,7 +25,8 @@ Coin Master 維京活動攻略，純靜態單頁網站（無框架、無建置�
 - 網址 hash 格式 `#quest/tier/bar`；舊連結別名放在 `readHash()` 的 `alias`
 - 關卡地圖進場動畫（路徑描線 + 節點依序彈出）在載入與每次切換維京時播放；點關卡、換主獎、換語言不重播（`renderPath()` 以 `shownQuest` 判斷，其餘加 `no-anim`）
 - 動畫一律包在 `@media (prefers-reduced-motion: no-preference)` 內
-- `localStorage` 只存語言偏好（`cslviking:lang`），存取要包 try/catch
+- 語言與其他攻略站共用 `localStorage` 的 `coin999_lang`（中文寫 `zh-Hant`），只在使用者手動選語言時寫入；順序是 `?lang=` → `coin999_lang` → 舊 key `cslviking:lang`（只讀不寫）→ 瀏覽器語言。存取要包 try/catch
+- 頁首最左的 `.home-link` 回到入口站 coin-schedule，同一個分頁開啟，不可移除
 - 程式碼註解用繁體中文
 - 頁尾版權為「Copyright © {年份} 大佬群 製作」，「大佬群」與標題旁蠟封章都會開大佬群 logo 視窗；不要加資料來源或第三方社群名稱
 
